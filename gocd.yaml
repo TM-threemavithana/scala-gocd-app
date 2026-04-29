@@ -1,0 +1,18 @@
+format_version: 10
+
+pipelines:
+  scala-app:
+    group: scala
+    label_template: "${COUNT}"
+    materials:
+      git:
+        git: "https://example.com/your-repo.git" # TODO: update this URL
+        branch: main
+    stages:
+      - test:
+          jobs:
+            sbt-test:
+              tasks:
+                - exec:
+                    command: sbt
+                    arguments: ["test"]
