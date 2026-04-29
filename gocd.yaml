@@ -2,7 +2,7 @@ format_version: 10
 
 pipelines:
   scala-app:
-    group: scala
+    group: default
     label_template: "${COUNT}"
     materials:
       git:
