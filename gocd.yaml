@@ -12,7 +12,14 @@ pipelines:
       - test:
           jobs:
             sbt-test:
+              environment_variables:
+                SBT_OPTS: "-Dsbt.global.base=.sbt -Dsbt.ivy.home=.ivy2 -Dsbt.boot.directory=.sbt/boot -Dfile.encoding=UTF-8"
               tasks:
                 - exec:
                     command: sbt
-                    arguments: ["test"]
+                    arguments: ["-batch", "clean", "test", "package"]
+              artifacts:
+                - test:
+                    source: "target/test-reports/**/*.xml"
+                - build:
+                    source: "target/scala-2.13/*.jar"

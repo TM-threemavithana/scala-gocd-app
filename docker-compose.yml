@@ -1,0 +1,23 @@
+services:
+  gocd-server:
+    image: gocd/gocd-server:v23.5.0
+    ports:
+      - "8153:8153"
+      - "8154:8154"
+    volumes:
+      - gocd-server-data:/godata
+
+  gocd-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GO_SERVER_URL: "http://gocd-server:8153/go"
+    depends_on:
+      - gocd-server
+    volumes:
+      - gocd-agent-data:/godata
+
+volumes:
+  gocd-server-data:
+  gocd-agent-data:

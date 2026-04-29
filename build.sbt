@@ -5,5 +5,6 @@ ThisBuild / organization := "com.example"
 lazy val root = (project in file("."))
   .settings(
     name := "scala-app",
-    libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.18" % Test
+    libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.18" % Test,
+    Test / testOptions += Tests.Argument(TestFrameworks.ScalaTest, "-u", "target/test-reports")
   )

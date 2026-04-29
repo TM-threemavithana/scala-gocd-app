@@ -3,6 +3,8 @@ target/
 project/target/
 project/project/
 .worksheet/
+.ivy2/
+.sbt/
 
 # Metals / BSP
 .metals/
