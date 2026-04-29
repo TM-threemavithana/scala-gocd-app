@@ -17,7 +17,7 @@ pipelines:
               tasks:
                 - exec:
                     command: sbt
-                    arguments: ["-batch", "clean", "test", "package"]
+                  arguments: ["-batch", "scalafmtCheckAll", "clean", "test", "package"]
               artifacts:
                 - test:
                     source: "target/test-reports/**/*.xml"

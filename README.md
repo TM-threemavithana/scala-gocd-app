@@ -8,10 +8,12 @@
 - Run tests: `sbt test`
 - Run app: `sbt run`
 - Build jar: `sbt package`
+- Format code: `sbt scalafmtAll`
+- Check formatting: `sbt scalafmtCheckAll`
 
 ## GoCD pipeline
 - Pipeline config: `gocd.yaml` (config repo style)
-- CI command: `sbt -batch clean test package`
+- CI command: `sbt -batch scalafmtCheckAll clean test package`
 - Test reports: `target/test-reports/**/*.xml`
 
 ## Docker (GoCD server + agent)
