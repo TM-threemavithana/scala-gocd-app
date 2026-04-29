@@ -1,5 +1,18 @@
+# SBT
 target/
-.bsp/
+project/target/
+project/project/
+.worksheet/
+
+# Metals / BSP
 .metals/
+.bloop/
+.bsp/
+
+# IDEs
 .idea/
+.vscode/
+
+# OS
 .DS_Store
+Thumbs.db
